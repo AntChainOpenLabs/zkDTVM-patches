@@ -1,0 +1,36 @@
+[package]
+name = "p521"
+version = "0.13.0"
+description = """
+Pure Rust implementation of the NIST P-521 (a.k.a. secp521r1) elliptic curve
+as defined in SP 800-186
+"""
+authors = ["RustCrypto Developers"]
+license = "Apache-2.0 OR MIT"
+documentation = "https://docs.rs/p521"
+repository = "https://github.com/RustCrypto/elliptic-curves/tree/master/p521"
+readme = "README.md"
+categories = ["cryptography", "no-std"]
+keywords = ["crypto", "ecc", "nist", "secp521r1"]
+edition = "2021"
+rust-version = "1.65"
+
+[dependencies]
+elliptic-curve = { version = "0.13", default-features = false, features = ["hazmat", "sec1"] }
+
+# optional dependencies
+primeorder = { version = "0.13.1", optional = true, path = "../primeorder" }
+
+[features]
+default = ["pem", "std"]
+alloc = ["elliptic-curve/alloc"]
+std = ["alloc", "elliptic-curve/std"]
+
+jwk = ["elliptic-curve/jwk"]
+pem = ["elliptic-curve/pem", "pkcs8"]
+pkcs8 = ["elliptic-curve/pkcs8"]
+wip-arithmetic-do-not-use = ["dep:primeorder"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
