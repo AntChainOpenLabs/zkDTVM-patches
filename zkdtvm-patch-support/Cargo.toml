@@ -1,0 +1,14 @@
+[package]
+name = "zkdtvm-patch-support"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/AntChainOpenLabs/zkDTVM-patches"
+description = "Standalone no_std zkDTVM Guest ABI syscall and ECDSA adapter support for zkDTVM guest cryptography patches."
+
+[dependencies]
+elliptic-curve = { version = "0.13.4", optional = true, default-features = false, features = ["arithmetic", "hazmat", "sec1"] }
+
+[features]
+default = []
+ecdsa = ["dep:elliptic-curve"]
