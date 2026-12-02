@@ -1,0 +1,30 @@
+[package]
+name = "md-5"
+version = "0.9.1"
+description = "MD5 hash function"
+authors = ["RustCrypto Developers"]
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+edition = "2018"
+documentation = "https://docs.rs/md-5"
+repository = "https://github.com/RustCrypto/hashes"
+keywords = ["crypto", "md5", "hash", "digest"]
+categories = ["cryptography", "no-std"]
+
+[lib]
+name = "md5"
+
+[dependencies]
+digest = "0.9"
+block-buffer = "0.9"
+md5-asm = { version = "0.4", optional = true}
+opaque-debug = "0.3"
+
+[dev-dependencies]
+digest = { version = "0.9", features = ["dev"] }
+hex-literal = "0.2"
+
+[features]
+default = ["std"]
+std = ["digest/std"]
+asm = ["md5-asm"]

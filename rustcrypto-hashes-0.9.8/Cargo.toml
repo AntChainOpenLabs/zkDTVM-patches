@@ -1,0 +1,25 @@
+[workspace]
+members = [
+    "fsb",
+    "blake2",
+    "gost94",
+    "groestl",
+    "k12",
+    "md2",
+    "md4",
+    "md5",
+    "ripemd160",
+    "ripemd256",
+    "ripemd320",
+    "sha1",
+    "sha2",
+    "sha3",
+    "shabal",
+    "sm3",
+    "streebog",
+    "tiger",
+    "whirlpool",
+]
+
+[profile.dev]
+opt-level = 2
